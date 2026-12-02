@@ -4,21 +4,21 @@ import Seo, { SITE_URL } from '@/components/Seo';
 import { camyProducts } from '@/data/siteContent';
 import { getFileUrl, productsAPI, type Product } from '@/services/api';
 import camyBlackLogo from '@/assets/camy-brand-logo.png';
-import camyRedLogo from '@/assets/camy-logo-red-transparent.png';
-import anythingAtSupunLogo from '@/assets/anything-at-supun-logo.png';
+import camyRedLogo from '@/assets/camy-logo-red-transparent.webp';
+import anythingAtSupunLogo from '@/assets/anything-at-supun-logo.webp';
 import './CamyHero.css';
-import manufacturingImage from '@/assets/optimized/hero-manufacturing.jpg';
-import airConditionerImage from '@/assets/products/camy-air-conditioners-cutout.png';
+import manufacturingImage from '@/assets/optimized/hero-manufacturing.webp';
+import airConditionerImage from '@/assets/products/camy-air-conditioners-cutout.webp';
 import doubleDoorRefrigeratorImage from '@/assets/products/camy-double-door-refrigerator.jpeg';
 import electricKettlesImage from '@/assets/products/camy-electric-kettles.webp';
 import fanImage from '@/assets/products/camy-fan.webp';
 import gasCookerImage from '@/assets/products/camy-gas-cooker.webp';
 import miniRefrigeratorImage from '@/assets/products/camy-mini-refrigerator.jpeg';
 import mixerGrinderImage from '@/assets/products/camy-mixer-grinder.webp';
-import motorcycleHelmetImage from '@/assets/products/camy-helmet-cutout.png';
+import motorcycleHelmetImage from '@/assets/products/camy-helmet-cutout.webp';
 import nonStickCookwareImage from '@/assets/products/camy-non-stick-cookware.webp';
 import pressureCookerImage from '@/assets/products/camy-pressure-cooker.webp';
-import televisionImage from '@/assets/products/camy-tv-no-reflection.png';
+import televisionImage from '@/assets/products/camy-tv-no-reflection.webp';
 import wallClockImage from '@/assets/products/camy-wall-clock.webp';
 import waterFilterImage from '@/assets/products/camy-water-filter.webp';
 
@@ -206,7 +206,7 @@ const CamyProducts = () => {
             aria-label="Explore the CAMY everyday collection"
           >
             <img
-              src="/images/camy-hero/camy-marble-banner-white-v4.png"
+              src="/images/camy-hero/camy-marble-banner-white-v4.webp"
               alt="CAMY home appliances, cookware and lifestyle products arranged on an ivory marble display platform"
               fetchPriority="high"
               decoding="async"

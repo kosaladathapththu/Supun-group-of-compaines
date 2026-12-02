@@ -2,7 +2,6 @@ import { usePublicCompanies } from '@/hooks/use-public-companies';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowDown,
   ArrowRight,
   CalendarDays,
   Layers3,
@@ -22,13 +21,14 @@ import { CompanyLogo } from '@/components/CompanyLogo';
 import { BrandShowcase } from '@/components/BrandShowcase';
 import { brandsAPI } from '@/services/api';
 import { useQuery } from '@tanstack/react-query';
-import { sectorHighlights, siteStats } from '@/data/siteContent';
+import { employeeCount, sectorHighlights, siteStats } from '@/data/siteContent';
 import './HomeHero.css';
-import heroPoster from '@/assets/optimized/hero-poster.jpg';
-import manufacturingImage from '@/assets/optimized/camy-cookware-production-focus-v2.jpg';
-import camyRedLogo from '@/assets/camy-logo-red-transparent.png';
+import manufacturingImage from '@/assets/optimized/camy-cookware-production-focus-v2.webp';
+import camyRedLogo from '@/assets/camy-logo-red-transparent.webp';
 
-const heroVideo = '/videos/supun-hero-streaming-hq.mp4';
+const heroPoster = '/images/supun-arcade-exterior-no-signage.webp';
+const heroDesktopVideo = '/videos/supun-hero-desktop-v7.mp4';
+const heroMobileVideo = '/videos/supun-hero-mobile-v7.mp4';
 
 const featuredCompanyIds = [
   'supun-traders',
@@ -37,48 +37,72 @@ const featuredCompanyIds = [
   'camy-global',
 ];
 
-const CountUpStat = ({ value, label, index }: { value: string; label: string; index: number }) => {
+const HeroStat = ({ value, label, index }: { value: string; label: string; index: number }) => {
   const target = Number.parseInt(value, 10);
   const suffix = value.replace(String(target), '');
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
+  const [count, setCount] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? target
+      : 0,
+  );
+  const statRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const element = ref.current;
+    const element = statRef.current;
     if (!element) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (preference.matches || !('IntersectionObserver' in window)) {
+      setCount(target);
+      return;
+    }
+    let frame = 0;
+    let entered = false;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          setCount(target);
+        if (!entry.isIntersecting) {
+          entered = false;
+          cancelAnimationFrame(frame);
+          setCount(0);
           return;
         }
-        const duration = 1400;
+        if (entered || entry.intersectionRatio < 0.5) return;
+        entered = true;
+        setCount(0);
         const start = performance.now();
         const animate = (time: number) => {
-          const progress = Math.min((time - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setCount(Math.round(target * eased));
-          if (progress < 1) requestAnimationFrame(animate);
+          const progress = Math.max(0, Math.min((time - start) / 2200, 1));
+          setCount(Math.floor(target * (1 - Math.pow(1 - progress, 2))));
+          if (progress < 1) frame = requestAnimationFrame(animate);
         };
-        requestAnimationFrame(animate);
+        frame = requestAnimationFrame(animate);
       },
-      { threshold: 0.4 },
+      { threshold: [0, 0.5] },
     );
+    const stopForReducedMotion = () => {
+      if (!preference.matches) return;
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      setCount(target);
+    };
     observer.observe(element);
-    return () => observer.disconnect();
+    preference.addEventListener('change', stopForReducedMotion);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      preference.removeEventListener('change', stopForReducedMotion);
+    };
   }, [target]);
 
   const Icon = [CalendarDays, Layers3, Users, MapPin][index] || Layers3;
   return (
-    <div ref={ref} className="home-reference-stat">
-      <Icon size={30} strokeWidth={1.7} aria-hidden="true" />
+    <div ref={statRef} className="home-reference-stat">
+      <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
       <div>
-        <strong>
+        <strong aria-hidden="true" style={{ minWidth: `${value.length}ch` }}>
           {count}
           {suffix}
         </strong>
+        <span className="sr-only">{value}</span>
         <span>{label}</span>
       </div>
     </div>
@@ -105,6 +129,9 @@ const Home = () => {
   );
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const [playHeroVideo, setPlayHeroVideo] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
+  const [heroFailed, setHeroFailed] = useState(false);
+  const [heroVideo, setHeroVideo] = useState<string>();
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -119,6 +146,9 @@ const Home = () => {
           !connection?.saveData &&
           !['slow-2g', '2g'].includes(connection?.effectiveType || ''),
       );
+    setHeroVideo(
+      window.matchMedia('(max-width: 800px)').matches ? heroMobileVideo : heroDesktopVideo,
+    );
     updatePreference();
     reducedMotion.addEventListener('change', updatePreference);
     return () => reducedMotion.removeEventListener('change', updatePreference);
@@ -267,7 +297,7 @@ const Home = () => {
     <div className="home-page min-h-screen overflow-hidden bg-[#edf3fb]">
       <Seo
         title="Supun Group of Companies | Built in Sri Lanka. Built to Last."
-        description="Supun Group of Companies is a Sri Lankan family-run group with 13 companies across manufacturing, retail, distribution and hospitality, with roots going back to 1978."
+        description="Supun Group of Companies is a Sri Lankan family-run group with 14 companies across manufacturing, retail, distribution and hospitality, with roots going back to 1978."
         keywords="Supun Group of Companies, Sri Lanka manufacturing, Camy, Supun Traders, Supun Super Center, Sri Lankan conglomerate"
         path="/"
         jsonLd={{
@@ -306,28 +336,6 @@ const Home = () => {
       />
 
       <section className="home-reference-hero" aria-labelledby="home-hero-heading">
-        <img
-          className="home-reference-backdrop"
-          src={heroPoster}
-          alt=""
-          fetchPriority="high"
-          decoding="async"
-        />
-        {playHeroVideo && (
-          <video
-            ref={heroVideoRef}
-            className="home-reference-backdrop"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={heroPoster}
-            aria-hidden="true"
-          >
-            <source src={heroVideo} type="video/mp4" />
-          </video>
-        )}
         <div className="home-reference-content">
           <div className="home-reference-copy">
             <p className="home-reference-kicker">
@@ -337,10 +345,12 @@ const Home = () => {
             <h1 id="home-hero-heading">
               Built in Sri Lanka.
               <br />
-              Built to <span>Last.</span>
+              <span className="home-reference-heading-accent">
+                Built to <span>Last.</span>
+              </span>
             </h1>
             <p className="home-reference-description">
-              A diversified Sri Lankan group, delivering trusted products, services and solutions
+              A diversified Sri Lankan group delivering trusted products, services and solutions
               across multiple industries for over four decades.
             </p>
             <div className="home-reference-actions">
@@ -352,25 +362,58 @@ const Home = () => {
               </Link>
             </div>
           </div>
+          <div className={`home-reference-media ${heroReady ? 'is-playing' : ''}`}>
+            <img
+              className="home-reference-poster"
+              src={heroPoster}
+              alt="Supun Arcade in Colombo"
+              fetchPriority="high"
+              decoding="async"
+              width={1086}
+              height={1448}
+            />
+            {!heroFailed && heroVideo && (
+              <video
+                ref={heroVideoRef}
+                autoPlay={playHeroVideo}
+                onPlaying={() => setHeroReady(true)}
+                onError={() => {
+                  setHeroReady(false);
+                  setHeroFailed(true);
+                }}
+                onWaiting={() => {
+                  if (!heroVideoRef.current?.currentTime) setHeroReady(false);
+                }}
+                muted
+                loop
+                controls
+                playsInline
+                preload={playHeroVideo ? 'auto' : 'none'}
+                poster={heroPoster}
+                aria-label="Discover Supun Group of Companies in Sri Lanka"
+              >
+                <source src={heroVideo} type="video/mp4" />
+                Your browser does not support embedded video.
+              </video>
+            )}
+            {!heroReady && !heroFailed && (
+              <button
+                className="home-reference-play"
+                onClick={() => {
+                  setPlayHeroVideo(true);
+                  void heroVideoRef.current?.play().catch(() => undefined);
+                }}
+                aria-label="Play the Supun Group film"
+              >
+                <Play size={16} aria-hidden="true" /> <span>Discover Supun Group</span>
+              </button>
+            )}
+          </div>
           <div className="home-reference-stats" aria-label="Supun Group at a glance">
             {siteStats.map((stat, index) => (
-              <CountUpStat
-                key={stat.label}
-                value={
-                  index === 1
-                    ? `${companies.length}+`
-                    : stat.value.includes('+')
-                      ? stat.value
-                      : `${stat.value}+`
-                }
-                label={stat.label}
-                index={index}
-              />
+              <HeroStat key={stat.label} value={stat.value} label={stat.label} index={index} />
             ))}
           </div>
-          <a href="#legacy" className="home-reference-scroll" aria-label="Discover our story">
-            <ArrowDown size={17} />
-          </a>
         </div>
       </section>
 
@@ -378,7 +421,7 @@ const Home = () => {
         <div className="home-legacy-layout">
           <figure className="home-legacy-visual">
             <img
-              src="/images/supun-arcade-exterior.png"
+              src="/images/supun-arcade-exterior-no-signage.webp"
               alt="Supun Arcade building exterior in Colombo"
               loading="lazy"
               decoding="async"
@@ -457,7 +500,7 @@ const Home = () => {
               <div>
                 <Users aria-hidden="true" />
                 <p>
-                  <strong>300+</strong>
+                  <strong>{employeeCount}</strong>
                   <span>Employees</span>
                 </p>
               </div>

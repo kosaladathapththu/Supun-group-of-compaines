@@ -1,16 +1,16 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
-import logo from '@/assets/supun-group-logo-transparent.png';
+import logo from '@/assets/supun-group-logo-transparent.webp';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   const openCookieSettings = () => window.dispatchEvent(new Event('supun:open-cookie-settings'));
 
   return (
-    <footer className="bg-[linear-gradient(135deg,#071b2d_0%,#051524_55%,#020b13_100%)] text-white">
+    <footer className="site-footer bg-[linear-gradient(135deg,#071b2d_0%,#051524_55%,#020b13_100%)] text-white">
       <div className="container mx-auto px-4 py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          <div className="lg:col-span-2">
+        <div className="footer-grid grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          <div className="footer-identity lg:col-span-2">
             <Link to="/" className="mb-5 inline-block">
               <img
                 src={logo}

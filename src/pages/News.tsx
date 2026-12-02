@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarDays, Newspaper } from 'lucide-react';
-import { AwardIssuerMark } from '@/components/AwardIssuerMark';
 import Seo, { SITE_NAME, SITE_URL } from '@/components/Seo';
 import { getFileUrl } from '@/services/api';
 import { newsAPI, type NewsArticle } from '@/services/newsApi';
-import newsHeroEditorial from '@/assets/optimized/news-hero-editorial.jpg';
+import newsHeroEditorial from '@/assets/optimized/news-hero-editorial.webp';
 import { awardNewsStories } from '@/data/awardNews';
+import { localNewsArticles, unitedElectricalsTakeover } from '@/data/localNews';
 
 const filters = ['All updates', 'Corporate', 'Manufacturing', 'Retail', 'Hospitality'];
 
@@ -22,17 +22,24 @@ const getArticleImage = (article: NewsArticle) =>
   getFileUrl(article.featuredImage || undefined) || '';
 
 export default function News() {
-  const [articles, setArticles] = useState<NewsArticle[]>([]);
+  const [articles, setArticles] = useState<NewsArticle[]>(localNewsArticles);
   const [activeFilter, setActiveFilter] = useState('All updates');
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     (async () => {
       try {
         const published = await newsAPI.getPublished();
-        setArticles(published);
+        setArticles(
+          [
+            ...localNewsArticles,
+            ...published.filter(
+              (article) => !localNewsArticles.some((local) => local.slug === article.slug),
+            ),
+          ].sort((a, b) => (b.publishedDate || '').localeCompare(a.publishedDate || '')),
+        );
       } catch {
-        setArticles([]);
+        setArticles(localNewsArticles);
       } finally {
         setIsLoading(false);
       }
@@ -67,13 +74,15 @@ export default function News() {
                 'Official news, announcements and media updates from Supun Group of Companies.',
               mainEntity: {
                 '@type': 'ItemList',
-                numberOfItems: awardNewsStories.length,
-                itemListElement: awardNewsStories.map((story, index) => ({
-                  '@type': 'ListItem',
-                  position: index + 1,
-                  name: story.title,
-                  url: `${SITE_URL}/news/${story.slug}`,
-                })),
+                numberOfItems: awardNewsStories.length + localNewsArticles.length,
+                itemListElement: [...localNewsArticles, ...awardNewsStories].map(
+                  (story, index) => ({
+                    '@type': 'ListItem',
+                    position: index + 1,
+                    name: story.title,
+                    url: `${SITE_URL}/news/${story.slug}`,
+                  }),
+                ),
               },
             },
             {
@@ -131,7 +140,7 @@ export default function News() {
               <p className="mb-3 text-xs font-bold uppercase tracking-[.2em] text-[#e53d63]">
                 Recent stories
               </p>
-              {awardNewsStories.slice(1, 3).map((item) => {
+              {awardNewsStories.slice(0, 3).map((item) => {
                 return (
                   <Link
                     key={`${item.award}-${item.awardedTo}`}
@@ -162,20 +171,22 @@ export default function News() {
             </div>
 
             <Link
-              to={`/news/${awardNewsStories[0].slug}`}
-              className="group overflow-hidden rounded-2xl bg-[#f5f6f4]"
+              to={`/news/${unitedElectricalsTakeover.slug}`}
+              className="group self-start overflow-hidden rounded-2xl bg-[#f5f6f4]"
             >
-              <div className="relative h-[26rem] overflow-hidden md:h-[34rem]">
+              <div className="relative aspect-[4/3] overflow-hidden">
                 <img
-                  src={awardNewsStories[0].image}
-                  alt={`${awardNewsStories[0].awardedTo} featured news`}
+                  src={unitedElectricalsTakeover.featuredImage}
+                  alt="United Electricals Engineering takeover handover at Supun Group"
                   className="mobile-image-full h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]"
                   decoding="async"
                   loading="lazy"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/70 to-transparent" />
                 <div className="absolute bottom-5 left-5 rounded-xl bg-white/95 p-3 shadow-lg backdrop-blur">
-                  <AwardIssuerMark issuer={awardNewsStories[0].givenBy} certification />
+                  <span className="text-xs font-bold text-[#18478f]">
+                    Corporate update &middot; 06 Nov 2026
+                  </span>
                 </div>
               </div>
               <div className="p-6 md:p-8">
@@ -183,9 +194,9 @@ export default function News() {
                   Featured story
                 </span>
                 <h3 className="mt-3 text-3xl font-semibold leading-tight tracking-[-.03em]">
-                  {awardNewsStories[0].title}
+                  {unitedElectricalsTakeover.title}
                 </h3>
-                <p className="mt-4 leading-7 text-[#68788d]">{awardNewsStories[0].summary}</p>
+                <p className="mt-4 leading-7 text-[#68788d]">{unitedElectricalsTakeover.summary}</p>
               </div>
             </Link>
 

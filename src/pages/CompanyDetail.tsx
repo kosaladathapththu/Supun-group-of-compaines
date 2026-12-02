@@ -1,4 +1,4 @@
-import { usePublicCompanies } from '@/hooks/use-public-companies';
+import { usePublicCompanies, type PublicCompany } from '@/hooks/use-public-companies';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -14,25 +14,28 @@ import { CompanyLogo } from '@/components/CompanyLogo';
 import { ResponsiveCopy } from '@/components/ResponsiveCopy';
 import { AwardIssuerMark } from '@/components/AwardIssuerMark';
 import Seo, { SITE_URL } from '@/components/Seo';
-import retailImage from '@/assets/optimized/retail-store.jpg';
-import supunTradersImage from '@/assets/optimized/supun-traders-real-storefront.jpg';
-import distributorsImage from '@/assets/optimized/supun-traders-storefront-v4.jpg';
-import area56Image from '@/assets/optimized/area-56-rooftop-night.jpg';
-import hotelImage from '@/assets/optimized/hotel-interior.jpg';
-import manufacturingImage from '@/assets/optimized/sector-manufacturing-v2.jpg';
-import footwearImage from '@/assets/optimized/automotive-design.jpg';
-import chromeImage from '@/assets/optimized/chrome-manufacturing.jpg';
+import retailImage from '@/assets/optimized/retail-store.webp';
+import supunTradersImage from '@/assets/optimized/supun-traders-real-storefront.webp';
+import distributorsImage from '@/assets/optimized/supun-traders-storefront-v4.webp';
+import area56Image from '@/assets/optimized/area-56-rooftop-night.webp';
+import superCenterImage from '@/assets/optimized/supun-super-center-landscape-v1.webp';
+import superCenterPortrait from '@/assets/optimized/supun-super-center-enhanced-v1.webp';
+import arcadeLandscape from '@/assets/optimized/supun-arcade-landscape-v1.webp';
+import manufacturingImage from '@/assets/optimized/sector-manufacturing-v2.webp';
+import footwearImage from '@/assets/optimized/automotive-design.webp';
+import chromeImage from '@/assets/optimized/chrome-manufacturing.webp';
 import helmetImage from '@/assets/optimized/helmet-manufacturing.jpg';
-import cookwareImage from '@/assets/optimized/cookware-manufacturing.jpg';
+import cookwareImage from '@/assets/optimized/cookware-manufacturing.webp';
 import coolingImage from '@/assets/products/camy-air-conditioners.webp';
-import ecotempImage from '@/assets/optimized/camy-factory-technician.jpg';
+import ecotempImage from '@/assets/optimized/camy-factory-technician.webp';
+import './CompanyDetail.css';
 
 const companyImages: Record<string, string> = {
   'united-electricals-engineering': ecotempImage,
   'supun-traders': supunTradersImage,
   'supun-traders-distributors': distributorsImage,
-  'supun-super-center': retailImage,
-  'supun-arcade-residency': hotelImage,
+  'supun-super-center': superCenterImage,
+  'supun-arcade-residency': arcadeLandscape,
   'area-56': area56Image,
   'supun-aerosoft': footwearImage,
   'aerostar-home-appliances': chromeImage,
@@ -42,6 +45,41 @@ const companyImages: Record<string, string> = {
   'fuji-industries': coolingImage,
   ecotemp: ecotempImage,
   'camy-global': retailImage,
+};
+
+const CompanyBrandCard = ({ company }: { company: PublicCompany }) => {
+  const content = (
+    <>
+      <span className="company-brand-eyebrow">
+        <span aria-hidden="true" /> A Supun Group company
+      </span>
+      <CompanyLogo
+        companyId={company.id}
+        companyName={company.shortName}
+        logoUrl={company.logoUrl}
+        placement="detail"
+        className="company-detail-hero-logo company-brand-art"
+        imageClassName="h-full w-full object-contain"
+      />
+      <span className="company-brand-footer">
+        <span>{company.website ? 'Official website' : company.industry}</span>
+        {company.website && <ExternalLink size={15} aria-hidden="true" />}
+      </span>
+    </>
+  );
+  return company.website ? (
+    <a
+      href={company.website}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="company-brand-card"
+      aria-label={`Visit ${company.shortName} official website`}
+    >
+      {content}
+    </a>
+  ) : (
+    <div className="company-brand-card">{content}</div>
+  );
 };
 
 const CompanyDetail = () => {
@@ -75,6 +113,12 @@ const CompanyDetail = () => {
 
   const canonicalPath = `/companies/${company.id}`;
   const heroImage = companyImages[company.id] || manufacturingImage;
+  const mobileHeroImage =
+    company.id === 'supun-super-center'
+      ? superCenterPortrait
+      : company.id === 'supun-arcade-residency'
+        ? '/images/supun-arcade-exterior-no-signage.webp'
+        : undefined;
   const hasContact = company.phone || company.email || company.location || company.website;
 
   return (
@@ -123,13 +167,26 @@ const CompanyDetail = () => {
         }}
       />
 
-      <section className="relative isolate min-h-[520px] overflow-hidden pb-14 pt-32 text-white md:flex md:items-end md:pb-16 md:pt-40">
-        <img
-          src={heroImage}
-          alt={`${company.shortName} business`}
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
-          decoding="async"
-        />
+      <section
+        data-company-id={company.id}
+        className="company-profile-hero relative isolate min-h-[520px] overflow-hidden pb-14 pt-32 text-white md:flex md:items-end md:pb-16 md:pt-40"
+      >
+        <picture>
+          {mobileHeroImage && <source media="(max-width: 767px)" srcSet={mobileHeroImage} />}
+          <img
+            src={heroImage}
+            alt={
+              company.id === 'supun-super-center'
+                ? 'Supun Super Center storefront in Colombo'
+                : company.id === 'supun-arcade-residency'
+                  ? 'Supun Arcade Residency building in Colombo'
+                  : `${company.shortName} business`
+            }
+            className="company-profile-hero-photo absolute inset-0 -z-20 h-full w-full object-cover"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#041426]/95 via-[#071d37]/84 to-[#071d37]/62" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#041426]/55 via-transparent to-[#041426]/15" />
         <div className="container mx-auto px-4">
@@ -169,33 +226,7 @@ const CompanyDetail = () => {
                 {company.description}
               </p>
             </div>
-            {company.website ? (
-              <a
-                href={company.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit ${company.shortName} official website`}
-                className="group justify-self-start rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efbd55] focus-visible:ring-offset-4 focus-visible:ring-offset-[#071d37]"
-              >
-                <CompanyLogo
-                  companyId={company.id}
-                  companyName={company.shortName}
-                  logoUrl={company.logoUrl}
-                  placement="detail"
-                  className="company-detail-hero-logo h-40 w-[min(320px,100%)] max-w-full rounded-xl border border-white/40 p-4 shadow-2xl transition duration-300 group-hover:-translate-y-1 group-hover:border-[#efbd55]"
-                  imageClassName="h-full w-full object-contain"
-                />
-              </a>
-            ) : (
-              <CompanyLogo
-                companyId={company.id}
-                companyName={company.shortName}
-                logoUrl={company.logoUrl}
-                placement="detail"
-                className="company-detail-hero-logo h-40 w-[min(320px,100%)] max-w-full justify-self-start rounded-xl border border-white/40 p-4 shadow-2xl"
-                imageClassName="h-full w-full object-contain"
-              />
-            )}
+            <CompanyBrandCard company={company} />
           </div>
         </div>
       </section>

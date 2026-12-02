@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { ArrowRight, Send, BriefcaseBusiness, MapPin, Mail } from 'lucide-react';
 import Seo, { SITE_NAME, SITE_URL } from '@/components/Seo';
-import careersHero from '@/assets/optimized/careers-hero-team.jpg';
+import careersHero from '@/assets/optimized/careers-hero-team.webp';
 import './Careers.css';
 
 const areas = [
@@ -174,28 +174,7 @@ const Careers = () => {
         </div>
       </section>
 
-      <section className="career-benefits px-5 md:px-8" aria-label="Working at Supun">
-        <div className="career-shell">
-          <div className="career-benefits-intro">
-            <span className="career-benefits-kicker">WHY BUILD YOUR CAREER HERE</span>
-            <h2>More than a job. <span>Room to grow.</span></h2>
-          </div>
-          <div className="career-benefits-grid">
-            {[
-              ['01', 'Learn by doing', 'Build practical skills through real work.'],
-              ['02', 'Grow with us', 'Explore different businesses across the Group.'],
-              ['03', 'Make a difference', 'Bring your ideas to a team that values them.'],
-            ].map(([number, title, copy]) => (
-              <div key={title} className="career-benefit">
-                <span className="career-benefit-number">{number}</span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-                <span className="career-benefit-accent" aria-hidden="true" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+
 
       <section id="opportunities" className="px-5 py-20 md:px-8 md:py-28">
         <div className="career-shell">

@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import Seo, { DEFAULT_IMAGE, SITE_NAME, SITE_URL } from '@/components/Seo';
 import { AnimatedSection } from '@/components/AnimatedSection';
 import { AwardIssuerMark } from '@/components/AwardIssuerMark';
-import chairmanImage from '@/assets/Chairman.png';
-import supunSuperCenterToday from '@/assets/optimized/supun-super-center-enhanced-v1.jpg';
-import aboutHeroSriLanka from '@/assets/optimized/about-colombo-sunset.png';
-import supunTradersHeritage from '@/assets/optimized/supun-traders-heritage.jpg';
-import industryBanner from '@/assets/optimized/sri-lanka-industry-banner.jpg';
+import chairmanImage from '@/assets/Chairman.webp';
+import supunSuperCenterToday from '@/assets/optimized/supun-super-center-enhanced-v1.webp';
+import aboutHeroSriLanka from '@/assets/optimized/about-colombo-sunset.webp';
+import supunTradersHeritage from '@/assets/optimized/supun-traders-heritage.webp';
+import sigiriyaBanner from '@/assets/optimized/sigiriya-about-banner.webp';
 import sriLankaMap from '@/assets/optimized/sri-lanka-watercolor-map.webp';
-import { awards, leadership } from '@/data/siteContent';
+import { awards, employeeCount, leadership } from '@/data/siteContent';
 import { ResponsiveCopy } from '@/components/ResponsiveCopy';
 import { RoundStatementBook } from '@/components/RoundStatementBook';
 import './AboutStory.css';
@@ -78,7 +78,7 @@ const About = () => {
               },
               numberOfEmployees: {
                 '@type': 'QuantitativeValue',
-                minValue: 300,
+                minValue: Number.parseInt(employeeCount, 10),
               },
               description:
                 'A Sri Lankan family-run group operating across manufacturing, retail, distribution and hospitality.',
@@ -171,6 +171,7 @@ const About = () => {
             <div className="about-brand-story-photos">
               <img
                 className="about-brand-story-map"
+                loading="lazy"
                 src={sriLankaMap}
                 alt=""
                 aria-hidden="true"
@@ -471,12 +472,13 @@ const About = () => {
       <section className="bg-white px-4 pb-14 pt-4 md:pb-20 md:pt-8">
         <div className="container relative isolate mx-auto overflow-hidden rounded-[2rem] py-20 text-white shadow-[0_24px_60px_rgba(16,39,70,.16)] md:py-24">
           <img
-            src={industryBanner}
-            alt="Illustration of a Sri Lankan manufacturing and distribution facility"
-            className="absolute inset-0 -z-20 h-full w-full object-cover"
+            src={sigiriyaBanner}
+            loading="lazy"
+            alt="Sigiriya rock fortress above the Sri Lankan forest at sunset"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_46%]"
             decoding="async"
           />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,16,28,0.9)_0%,rgba(4,16,28,0.76)_52%,rgba(4,16,28,0.25)_100%)]" />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,16,28,0.68)_0%,rgba(4,16,28,0.48)_52%,rgba(4,16,28,0.18)_100%)]" />
           <div className="flex flex-col items-start justify-between gap-7 px-7 sm:px-10 md:flex-row md:items-center lg:px-14">
             <h2 className="max-w-2xl text-4xl font-semibold normal-case leading-tight tracking-[-.04em] text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.6)] md:text-5xl">
               Building a stronger Sri Lanka, together.

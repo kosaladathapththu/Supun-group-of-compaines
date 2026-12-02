@@ -18,7 +18,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { CompanyLogo } from '@/components/CompanyLogo';
 import Seo, { SITE_NAME, SITE_URL } from '@/components/Seo';
 import './Contact.css';
-import heroImage from '@/assets/optimized/contact-hero-v2.jpg';
+import heroImage from '@/assets/optimized/contact-hero-v2.webp';
 
 const methods = [
   {

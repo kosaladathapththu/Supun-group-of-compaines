@@ -1,6 +1,6 @@
 import { Building2 } from 'lucide-react';
 import { getCompanyLogo } from '@/data/companyLogos';
-import camyRedLogo from '@/assets/camy-logo-red-transparent.png';
+import camyRedLogo from '@/assets/camy-logo-red-transparent.webp';
 
 type Placement = 'home' | 'listing' | 'detail' | 'timeline';
 interface CompanyLogoProps {

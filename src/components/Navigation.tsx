@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { usePublicCompanies } from '@/hooks/use-public-companies';
-import logo from '@/assets/supun-group-logo-transparent.png';
+import logo from '@/assets/supun-group-logo-transparent.webp';
 
 const primaryLinks = [
   { name: 'Home', path: '/' },

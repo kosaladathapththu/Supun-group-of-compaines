@@ -1,7 +1,7 @@
 import { usePublicCompanies } from '@/hooks/use-public-companies';
 import Seo, { SITE_URL } from '@/components/Seo';
 import { CompanyJourney } from '@/components/CompanyJourney';
-import companiesSkyline from '@/assets/optimized/about-colombo-sunset.png';
+import companiesSkyline from '@/assets/optimized/about-colombo-sunset.webp';
 import './CompaniesHero.css';
 
 const Companies = () => {

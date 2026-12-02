@@ -304,8 +304,7 @@ All colors MUST be HSL.
 
   .blueprint-bg {
     background-color: #edf3fb;
-    background-image: radial-gradient(#1c5fab 0.6px, transparent 0.6px);
-    background-size: 28px 28px;
+    background-image: none;
   }
 
   .legacy-premium {
@@ -315,11 +314,7 @@ All colors MUST be HSL.
   }
 
   .legacy-lines {
-    background-image:
-      linear-gradient(rgb(24 71 143 / 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(24 71 143 / 0.045) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: linear-gradient(to bottom, transparent, black 22%, black 80%, transparent);
+    background-image: none;
   }
 
   .legacy-aurora {
@@ -1231,5 +1226,57 @@ All colors MUST be HSL.
   .chairman-portrait > img {
     max-height: none;
     margin-top: -35%;
+  }
+}
+
+/* A compact footer grid keeps mobile navigation within easy reach. */
+@media (max-width: 767px) {
+  .site-footer > .container {
+    padding-block: 32px;
+    padding-inline: 18px;
+  }
+  .site-footer .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 20px;
+  }
+  .site-footer .footer-identity {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 82px 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+  .site-footer .footer-identity > a {
+    margin: 0;
+  }
+  .site-footer .footer-identity img {
+    height: 60px;
+  }
+  .site-footer .footer-identity > div {
+    margin: 0;
+    font-size: 11px;
+  }
+  .site-footer .footer-grid h2 {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  .site-footer .footer-grid ul {
+    font-size: 12px;
+  }
+  .site-footer .footer-grid > div:last-child p {
+    font-size: 13px;
+  }
+  .site-footer .footer-grid > div:last-child p:last-child {
+    font-size: 11px;
+  }
+  .site-footer .footer-grid + div {
+    margin-top: 26px;
+    padding-top: 18px;
+    font-size: 10px;
+    gap: 12px;
+  }
+  .site-footer > .container > div:last-child {
+    margin-top: 18px;
+    font-size: 10px;
   }
 }

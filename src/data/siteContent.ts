@@ -1,9 +1,11 @@
 import type { CompanySector } from './companies';
 
+export const employeeCount = '300+';
+
 export const siteStats = [
   { value: '48', label: 'Years of Excellence' },
-  { value: '13', label: 'Subsidiary Companies' },
-  { value: '300+', label: 'Employees' },
+  { value: '14+', label: 'Subsidiary Companies' },
+  { value: employeeCount, label: 'Employees' },
   { value: '250+', label: 'Island-Wide Distributors' },
 ];
 

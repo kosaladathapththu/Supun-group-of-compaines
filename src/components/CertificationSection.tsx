@@ -1,4 +1,4 @@
-import combinedCertificates from '@/assets/certificates/certificates-showcase.jpg';
+import combinedCertificates from '@/assets/certificates/certificates-showcase.webp';
 
 export const CertificationSection = () => (
   <section aria-label="Made in Sri Lanka certifications" className="bg-[#f4efe5] py-3">

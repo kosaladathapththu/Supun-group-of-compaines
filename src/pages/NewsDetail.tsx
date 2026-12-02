@@ -5,10 +5,12 @@ import Seo, { SITE_NAME, SITE_URL } from '@/components/Seo';
 import { getFileUrl } from '@/services/api';
 import { newsAPI, type NewsArticle } from '@/services/newsApi';
 import { getAwardNewsBySlug } from '@/data/awardNews';
+import { getLocalNewsBySlug, type NewsBodyBlock } from '@/data/localNews';
 
 type DisplayArticle = NewsArticle & {
   localImage?: string;
   companyPath?: string;
+  body?: NewsBodyBlock[];
 };
 
 const formatDate = (value?: string | null) => {
@@ -30,6 +32,12 @@ export default function NewsDetail() {
     setIsLoading(true);
     setArticle(null);
     (async () => {
+      const localStory = getLocalNewsBySlug(slug);
+      if (localStory) {
+        setArticle({ ...localStory, localImage: localStory.featuredImage || undefined });
+        setIsLoading(false);
+        return;
+      }
       const awardStory = getAwardNewsBySlug(slug);
 
       if (awardStory) {
@@ -188,7 +196,7 @@ export default function NewsDetail() {
             <img
               src={image}
               alt={article.title}
-              className="mobile-image-full max-h-[680px] w-full object-cover"
+              className="mobile-image-full max-h-[860px] w-full object-contain"
               decoding="async"
               loading="lazy"
             />
@@ -198,11 +206,77 @@ export default function NewsDetail() {
 
       <article className="px-5 py-14 md:px-8 md:py-20">
         <div className="mx-auto max-w-3xl space-y-6 text-[1.05rem] leading-8 text-[#34465d]">
-          {paragraphs.map((paragraph, index) => (
-            <p key={index} className="whitespace-pre-line">
-              {paragraph}
-            </p>
-          ))}
+          {article.body
+            ? article.body.map((block, index) => {
+                if (block.type === 'heading') {
+                  return block.level === 2 ? (
+                    <h2
+                      key={index}
+                      className="!mt-10 text-3xl font-semibold normal-case leading-tight text-[#10233f]"
+                    >
+                      {block.text}
+                    </h2>
+                  ) : (
+                    <h3
+                      key={index}
+                      className="!mt-8 text-xl font-semibold normal-case text-[#10233f]"
+                    >
+                      {block.text}
+                    </h3>
+                  );
+                }
+                if (block.type === 'list')
+                  return (
+                    <ul key={index} className="list-disc space-y-2 pl-6 marker:text-[#54823c]">
+                      {block.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  );
+                if (block.type === 'table')
+                  return (
+                    <div
+                      key={index}
+                      className="overflow-x-auto rounded-xl border border-[#10233f]/15"
+                    >
+                      <table className="w-full border-collapse text-left text-sm">
+                        <caption className="sr-only">
+                          United Electricals Engineering represented brands and origins
+                        </caption>
+                        <thead className="bg-[#eaf1fb] text-[#10233f]">
+                          <tr>
+                            {block.headers.map((header) => (
+                              <th key={header} scope="col" className="px-4 py-3 font-semibold">
+                                {header}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {block.rows.map((row) => (
+                            <tr key={row.join('-')} className="border-t border-[#10233f]/10">
+                              {row.map((cell, cellIndex) => (
+                                <td key={cellIndex} className="px-4 py-3">
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                return (
+                  <p key={index} className="whitespace-pre-line">
+                    {block.text}
+                  </p>
+                );
+              })
+            : paragraphs.map((paragraph, index) => (
+                <p key={index} className="whitespace-pre-line">
+                  {paragraph}
+                </p>
+              ))}
           {article.companyPath && (
             <Link
               to={article.companyPath}
