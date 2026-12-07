@@ -1,6 +1,6 @@
 import type { CompanySector } from './companies';
 
-export const employeeCount = '300+';
+export const employeeCount = '250+';
 
 export const siteStats = [
   { value: '48', label: 'Years of Excellence' },
@@ -76,7 +76,7 @@ export const leadership = [
 export const journey = [
   [
     '1978',
-    'Mohamed Fareed founds Supun Traders, trading household goods, appliances and electronics',
+    'Mr. Mohamed Fareed founds Supun Traders, trading household goods, appliances and electronics',
   ],
   ['1999', 'Mr. Kaleel takes on the legacy and formally builds Supun Group of Companies'],
   ['2003', 'Supun Super Center opens, expanding into modern multi-category retail'],

@@ -26,7 +26,7 @@ export const companies: Company[] = [
     tagline: "The Group's original wholesale and retail business, trusted since 1978.",
     description: "The Group's original wholesale and retail business, trusted since 1978.",
     fullDescription:
-      'Supun Traders is where it all started. Founded in 1978 by Mohamed Fareed, it began as a trading business importing and distributing household appliances and electronics, and grew into the foundation the Group stands on today. In 1999, his son, the current Chairman, Mr. Kaleel, took on that legacy and built it into what is now the Supun Group of Companies. Today, Supun Traders remains a trusted wholesaler and retailer of locally manufactured and imported household goods, home appliances, and electronics.',
+      'Supun Traders is where it all started. Founded in 1978 by Mr. Mohamed Fareed, it began as a trading business importing and distributing household appliances and electronics, and grew into the foundation the Group stands on today. In 1999, his son, the current Chairman, Mr. Kaleel, took on that legacy and built it into what is now the Supun Group of Companies. Today, Supun Traders remains a trusted wholesaler and retailer of locally manufactured and imported household goods, home appliances, and electronics.',
     industry: 'Retail & Distribution',
     established: '1978',
     features: [

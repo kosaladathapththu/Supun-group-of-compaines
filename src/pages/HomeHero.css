@@ -2148,3 +2148,199 @@
   content: none;
   animation: none;
 }
+
+/* The story and film occupy the first screen; statistics follow within the hero. */
+.home-reference-content {
+  padding-top: 0;
+  row-gap: 0;
+}
+.home-reference-intro {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: inherit;
+  align-items: center;
+  gap: inherit;
+  min-height: 100svh;
+  padding: 156px 0 60px;
+}
+.home-reference-media {
+  align-self: center;
+  aspect-ratio: 16 / 9;
+  background-color: #10233f;
+}
+.home-reference-media video {
+  object-fit: contain;
+  object-position: center;
+  background: #10233f;
+}
+.home-reference-poster {
+  object-fit: cover;
+  object-position: center;
+}
+.home-reference-stats {
+  margin-top: 0;
+}
+@media (min-width: 801px) {
+  .home-reference-content {
+    width: min(1640px, calc(100% - 96px));
+    grid-template-columns: 0.85fr 1.15fr;
+    column-gap: clamp(32px, 4vw, 72px);
+    padding-bottom: 36px;
+  }
+  .home-reference-copy h1 {
+    font-size: clamp(38px, 3.8vw, 66px);
+    margin-top: 34px;
+  }
+  .home-reference-kicker {
+    font-size: clamp(10px, 0.85vw, 14px);
+    gap: 22px;
+  }
+  .home-reference-description {
+    margin-top: 38px;
+    font-size: clamp(17px, 1.3vw, 23px);
+    line-height: 1.6;
+    max-width: 640px;
+  }
+  .home-reference-actions {
+    margin-top: 36px;
+    gap: 18px;
+  }
+  .home-reference-actions a {
+    min-height: 58px;
+    padding: 14px 24px;
+    gap: 22px;
+    font-size: clamp(13px, 1vw, 17px);
+  }
+  .home-reference-stats {
+    padding-top: 24px;
+  }
+}
+@media (max-width: 800px) {
+  .home-reference-content {
+    padding: 0 0 30px;
+    gap: 0;
+  }
+  .home-reference-intro {
+    padding: 110px 0 34px;
+    gap: 24px;
+    align-content: center;
+  }
+}
+@media (min-width: 540px) and (max-width: 800px) {
+  .home-reference-media {
+    aspect-ratio: 16 / 9;
+    align-self: center;
+  }
+}
+
+/* Quiet heritage detail and an invitation to explore the next part of the hero. */
+.home-reference-intro {
+  position: relative;
+}
+.home-heritage-mark {
+  position: absolute;
+  top: 120px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  pointer-events: none;
+  color: #18478f;
+}
+.home-heritage-mark > span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  opacity: 0.45;
+}
+.home-heritage-mark strong {
+  font-family: Arial, sans-serif;
+  font-size: clamp(64px, 6vw, 100px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  color: transparent;
+  -webkit-text-stroke: 1px #18478f26;
+}
+.home-heritage-mark i {
+  width: clamp(60px, 8vw, 140px);
+  height: 1px;
+  background: linear-gradient(90deg, #71b52180, transparent);
+}
+.home-hero-scroll {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  color: #18478f;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.home-scroll-symbol {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 38px;
+  border: 1px solid #18478f38;
+  border-radius: 20px;
+  font-size: 20px;
+  color: #487e25;
+}
+.home-hero-scroll i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #18478f25, #71b52125, transparent);
+}
+.home-hero-scroll:focus-visible {
+  outline: 2px solid #18478f;
+  outline-offset: 4px;
+}
+#group-at-a-glance {
+  scroll-margin-top: 120px;
+}
+@media (max-width: 800px) {
+  .home-heritage-mark {
+    top: 94px;
+    right: 0;
+    left: auto;
+    gap: 10px;
+  }
+  .home-heritage-mark strong {
+    font-size: 48px;
+    -webkit-text-stroke-color: #18478f1c;
+  }
+  .home-heritage-mark > span,
+  .home-heritage-mark i {
+    display: none;
+  }
+  .home-reference-intro {
+    padding-bottom: 72px;
+  }
+  .home-hero-scroll {
+    bottom: 18px;
+    font-size: 8px;
+    gap: 10px;
+  }
+  .home-scroll-symbol {
+    width: 24px;
+    height: 30px;
+    font-size: 17px;
+  }
+}
+@media (min-width: 801px) and (max-height: 760px) {
+  .home-heritage-mark {
+    top: 108px;
+  }
+  .home-heritage-mark strong {
+    font-size: 54px;
+  }
+}

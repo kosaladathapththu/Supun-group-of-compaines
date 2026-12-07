@@ -26,7 +26,7 @@ import './HomeHero.css';
 import manufacturingImage from '@/assets/optimized/camy-cookware-production-focus-v2.webp';
 import camyRedLogo from '@/assets/camy-logo-red-transparent.webp';
 
-const heroPoster = '/images/supun-arcade-exterior-no-signage.webp';
+import heroPoster from '@/assets/optimized/supun-arcade-landscape-v1.webp';
 const heroDesktopVideo = '/videos/supun-hero-desktop-v7.mp4';
 const heroMobileVideo = '/videos/supun-hero-mobile-v7.mp4';
 
@@ -337,6 +337,10 @@ const Home = () => {
 
       <section className="home-reference-hero" aria-labelledby="home-hero-heading">
         <div className="home-reference-content">
+          <div className="home-reference-intro">
+            <div className="home-heritage-mark" aria-hidden="true">
+              <span>Since</span><strong>1978</strong><i />
+            </div>
           <div className="home-reference-copy">
             <p className="home-reference-kicker">
               <span />
@@ -369,8 +373,8 @@ const Home = () => {
               alt="Supun Arcade in Colombo"
               fetchPriority="high"
               decoding="async"
-              width={1086}
-              height={1448}
+              width={1536}
+              height={1024}
             />
             {!heroFailed && heroVideo && (
               <video
@@ -409,7 +413,9 @@ const Home = () => {
               </button>
             )}
           </div>
-          <div className="home-reference-stats" aria-label="Supun Group at a glance">
+            <a className="home-hero-scroll" href="#group-at-a-glance"><span className="home-scroll-symbol" aria-hidden="true">↓</span><span>Explore the Group</span><i aria-hidden="true" /></a>
+          </div>
+          <div className="home-reference-stats" id="group-at-a-glance" aria-label="Supun Group at a glance">
             {siteStats.map((stat, index) => (
               <HeroStat key={stat.label} value={stat.value} label={stat.label} index={index} />
             ))}
