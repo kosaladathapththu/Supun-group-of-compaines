@@ -22,27 +22,28 @@ import superCenterImage from '@/assets/optimized/supun-super-center-landscape-v1
 import superCenterPortrait from '@/assets/optimized/supun-super-center-enhanced-v1.webp';
 import arcadeLandscape from '@/assets/optimized/supun-arcade-landscape-v1.webp';
 import manufacturingImage from '@/assets/optimized/sector-manufacturing-v2.webp';
-import footwearImage from '@/assets/optimized/automotive-design.webp';
-import chromeImage from '@/assets/optimized/chrome-manufacturing.webp';
-import helmetImage from '@/assets/optimized/helmet-manufacturing.jpg';
-import cookwareImage from '@/assets/optimized/cookware-manufacturing.webp';
-import coolingImage from '@/assets/products/camy-air-conditioners.webp';
+import footwearImage from '@/assets/optimized/ymac-footwear-collection-v2.webp';
+import panProductionImage from '@/assets/optimized/aerostar-pan-production-real-v2.webp';
+import helmetImage from '@/assets/optimized/camy-cs832-news-workshop-v1.webp';
+import rodsonsImage from '@/assets/optimized/rodsons-factory-real-v2.webp';
+import acAssemblyImage from '@/assets/optimized/ac-assembly-real-v2.webp';
 import ecotempImage from '@/assets/optimized/camy-factory-technician.webp';
+import cookwareImage from '@/assets/optimized/cookware-manufacturing.webp';
 import './CompanyDetail.css';
 
 const companyImages: Record<string, string> = {
-  'united-electricals-engineering': ecotempImage,
+  'united-electricals-engineering': '/images/news/united-electricals-takeover-2026.webp',
   'supun-traders': supunTradersImage,
   'supun-traders-distributors': distributorsImage,
   'supun-super-center': superCenterImage,
   'supun-arcade-residency': arcadeLandscape,
   'area-56': area56Image,
   'supun-aerosoft': footwearImage,
-  'aerostar-home-appliances': chromeImage,
+  'aerostar-home-appliances': panProductionImage,
   'camy-smart': helmetImage,
-  rodsons: manufacturingImage,
+  rodsons: rodsonsImage,
   'new-camy-smart': cookwareImage,
-  'fuji-industries': coolingImage,
+  'fuji-industries': acAssemblyImage,
   ecotemp: ecotempImage,
   'camy-global': retailImage,
 };
@@ -50,9 +51,6 @@ const companyImages: Record<string, string> = {
 const CompanyBrandCard = ({ company }: { company: PublicCompany }) => {
   const content = (
     <>
-      <span className="company-brand-eyebrow">
-        <span aria-hidden="true" /> A Supun Group company
-      </span>
       <CompanyLogo
         companyId={company.id}
         companyName={company.shortName}
@@ -61,10 +59,6 @@ const CompanyBrandCard = ({ company }: { company: PublicCompany }) => {
         className="company-detail-hero-logo company-brand-art"
         imageClassName="h-full w-full object-contain"
       />
-      <span className="company-brand-footer">
-        <span>{company.website ? 'Official website' : company.industry}</span>
-        {company.website && <ExternalLink size={15} aria-hidden="true" />}
-      </span>
     </>
   );
   return company.website ? (
@@ -123,6 +117,15 @@ const CompanyDetail = () => {
 
   return (
     <div className="min-h-screen bg-[#f3f6f8] text-[#102746]">
+      <svg width="0" height="0" aria-hidden="true" className="absolute pointer-events-none">
+        <defs>
+          <filter id="company-logo-remove-white" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -1 0 3" />
+            <feComponentTransfer><feFuncA type="linear" slope="2.5" intercept="-0.08" /></feComponentTransfer>
+            <feComposite in2="SourceGraphic" operator="in" />
+          </filter>
+        </defs>
+      </svg>
       <Seo
         title={`${company.shortName} | Supun Group of Companies`}
         description={company.description}

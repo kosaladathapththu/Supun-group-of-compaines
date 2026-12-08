@@ -2182,9 +2182,9 @@
 }
 @media (min-width: 801px) {
   .home-reference-content {
-    width: min(1640px, calc(100% - 96px));
-    grid-template-columns: 0.85fr 1.15fr;
-    column-gap: clamp(32px, 4vw, 72px);
+    width: min(1760px, calc(100% - 64px));
+    grid-template-columns: 0.78fr 1.22fr;
+    column-gap: clamp(28px, 3vw, 56px);
     padding-bottom: 36px;
   }
   .home-reference-copy h1 {
@@ -2233,42 +2233,9 @@
   }
 }
 
-/* Quiet heritage detail and an invitation to explore the next part of the hero. */
+/* An invitation to explore the next part of the hero. */
 .home-reference-intro {
   position: relative;
-}
-.home-heritage-mark {
-  position: absolute;
-  top: 120px;
-  left: 0;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  pointer-events: none;
-  color: #18478f;
-}
-.home-heritage-mark > span {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  opacity: 0.45;
-}
-.home-heritage-mark strong {
-  font-family: Arial, sans-serif;
-  font-size: clamp(64px, 6vw, 100px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.055em;
-  color: transparent;
-  -webkit-text-stroke: 1px #18478f26;
-}
-.home-heritage-mark i {
-  width: clamp(60px, 8vw, 140px);
-  height: 1px;
-  background: linear-gradient(90deg, #71b52180, transparent);
 }
 .home-hero-scroll {
   position: absolute;
@@ -2308,21 +2275,8 @@
   scroll-margin-top: 120px;
 }
 @media (max-width: 800px) {
-  .home-heritage-mark {
-    top: 94px;
-    right: 0;
-    left: auto;
-    gap: 10px;
-  }
-  .home-heritage-mark strong {
-    font-size: 48px;
-    -webkit-text-stroke-color: #18478f1c;
-  }
-  .home-heritage-mark > span,
-  .home-heritage-mark i {
-    display: none;
-  }
-  .home-reference-intro {
+
+.home-reference-intro {
     padding-bottom: 72px;
   }
   .home-hero-scroll {
@@ -2336,11 +2290,4 @@
     font-size: 17px;
   }
 }
-@media (min-width: 801px) and (max-height: 760px) {
-  .home-heritage-mark {
-    top: 108px;
-  }
-  .home-heritage-mark strong {
-    font-size: 54px;
-  }
-}
+

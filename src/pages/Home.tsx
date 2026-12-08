@@ -128,30 +128,13 @@ const Home = () => {
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
   const heroVideoRef = useRef<HTMLVideoElement>(null);
-  const [playHeroVideo, setPlayHeroVideo] = useState(false);
+  const [playHeroVideo, setPlayHeroVideo] = useState(true);
   const [heroReady, setHeroReady] = useState(false);
   const [heroFailed, setHeroFailed] = useState(false);
   const [heroVideo, setHeroVideo] = useState<string>();
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const connection = (
-      navigator as Navigator & {
-        connection?: { saveData?: boolean; effectiveType?: string };
-      }
-    ).connection;
-    const updatePreference = () =>
-      setPlayHeroVideo(
-        !reducedMotion.matches &&
-          !connection?.saveData &&
-          !['slow-2g', '2g'].includes(connection?.effectiveType || ''),
-      );
-    setHeroVideo(
-      window.matchMedia('(max-width: 800px)').matches ? heroMobileVideo : heroDesktopVideo,
-    );
-    updatePreference();
-    reducedMotion.addEventListener('change', updatePreference);
-    return () => reducedMotion.removeEventListener('change', updatePreference);
+    setHeroVideo(window.matchMedia('(max-width: 800px)').matches ? heroMobileVideo : heroDesktopVideo);
   }, []);
 
   useEffect(() => {
@@ -162,9 +145,10 @@ const Home = () => {
       if (document.hidden) video.pause();
       else void video.play().catch(() => undefined);
     };
+    updateVisibility();
     document.addEventListener('visibilitychange', updateVisibility);
     return () => document.removeEventListener('visibilitychange', updateVisibility);
-  }, [playHeroVideo]);
+  }, [playHeroVideo, heroVideo]);
 
   const scrollCompanies = useCallback((direction: -1 | 1) => {
     const carousel = companyCarouselRef.current;
@@ -338,9 +322,6 @@ const Home = () => {
       <section className="home-reference-hero" aria-labelledby="home-hero-heading">
         <div className="home-reference-content">
           <div className="home-reference-intro">
-            <div className="home-heritage-mark" aria-hidden="true">
-              <span>Since</span><strong>1978</strong><i />
-            </div>
           <div className="home-reference-copy">
             <p className="home-reference-kicker">
               <span />
@@ -380,6 +361,11 @@ const Home = () => {
               <video
                 ref={heroVideoRef}
                 autoPlay={playHeroVideo}
+                onCanPlay={() => {
+                  if (playHeroVideo && !document.hidden) {
+                    void heroVideoRef.current?.play().catch(() => undefined);
+                  }
+                }}
                 onPlaying={() => setHeroReady(true)}
                 onError={() => {
                   setHeroReady(false);

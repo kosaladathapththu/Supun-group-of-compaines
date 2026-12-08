@@ -135,3 +135,71 @@ a.company-brand-card:focus-visible {
     min-height: max(520px, calc(100vw / 3));
   }
 }
+/* Company signature on a light frosted surface at the lower right. */
+.company-brand-card {
+  align-self: end;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 210px;
+  padding: 12px 16px;
+  border: 1px solid #ffffff70;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 72%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px #04142618;
+  overflow: visible;
+  --company-logo-height: 82px;
+}
+.company-brand-card::before {
+  content: none;
+}
+.company-brand-card .company-brand-art {
+  height: 86px;
+  background: transparent;
+  overflow: visible;
+}
+.company-brand-art img {
+  filter: url(#company-logo-remove-white);
+}
+a.company-brand-card:hover {
+  box-shadow: 0 8px 24px #04142624;
+}
+.company-profile-hero[data-company-id='rodsons'] .company-profile-hero-photo {
+  object-position: center 42%;
+}
+.company-profile-hero[data-company-id='camy-smart'] .company-profile-hero-photo {
+  object-position: center top;
+}
+.company-profile-hero[data-company-id='supun-aerosoft'] .company-profile-hero-photo {
+  object-position: right center;
+}
+.company-profile-hero[data-company-id='united-electricals-engineering'] .company-profile-hero-photo {
+  object-position: center 42%;
+}
+@media (max-width: 1023px) {
+  .company-brand-card {
+    display: flex;
+    width: 160px;
+    padding: 10px 12px;
+    --company-logo-height: 64px;
+  }
+  .company-brand-card .company-brand-art {
+    height: 66px;
+  }
+}
+.company-profile-hero[data-company-id='ecotemp'] .company-profile-hero-photo {
+  object-position: center 12%;
+}
+/* Arcade's cyan and slate palette, with enough contrast for the full wordmark. */
+.company-profile-hero[data-company-id='supun-arcade-residency'] .company-brand-card {
+  background: linear-gradient(135deg, rgb(241 252 255 / 96%), rgb(224 242 248 / 94%));
+  border-color: rgb(0 174 222 / 32%);
+  box-shadow: 0 8px 24px #052d4630;
+}
+.company-profile-hero[data-company-id='supun-arcade-residency'] .company-brand-art img {
+  filter: none;
+  mix-blend-mode: multiply;
+}

@@ -101,6 +101,7 @@ export const CompanyLogo = ({
   if (
     !logoUrl &&
     companyId === 'fuji-industries' &&
+    placement !== 'detail' &&
     placement !== 'home' &&
     placement !== 'listing'
   )
@@ -114,7 +115,7 @@ export const CompanyLogo = ({
       : getCompanyLogo(sourceId));
   const bounds = logoUrl
     ? undefined
-    : (placement === 'listing' || placement === 'home') && sourceId === 'supun-aerosoft'
+    : sourceId === 'supun-aerosoft'
       ? { width: 730, height: 280, x: 174, y: 402, canvasWidth: 1080 }
       : artwork[sourceId];
   const [maxWidth, maxHeight] = sizes[placement][companyId] || [180, 90];
