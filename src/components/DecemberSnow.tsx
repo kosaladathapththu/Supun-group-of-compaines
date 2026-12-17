@@ -1,13 +1,14 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import './DecemberSnow.css';
 
-const flakes = Array.from({ length: 48 }, (_, index) => ({
+const flakes = Array.from({ length: 64 }, (_, index) => ({
   left: `${((index * 37) % 101)}%`,
-  '--snow-size': `${3 + (index % 5)}px`,
-  '--snow-duration': `${10 + (index % 11)}s`,
-  '--snow-delay': `${-(index % 21)}s`,
+  '--snow-size': `${12 + ((index * 7) % 15)}px`,
+  '--snow-duration': `${14 + (index % 13)}s`,
+  '--snow-delay': `${-((index * 11) % 29)}s`,
   '--snow-drift': `${((index * 17) % 121) - 60}px`,
-  '--snow-opacity': 0.35 + (index % 5) * 0.12,
+  '--snow-opacity': 0.55 + (index % 5) * 0.1,
+  '--snow-turn': `${index % 2 === 0 ? 180 : -180}deg`,
 }) as CSSProperties);
 
 export default function DecemberSnow() {
@@ -35,7 +36,19 @@ export default function DecemberSnow() {
   return (
     <div className="december-snow" aria-hidden="true">
       {flakes.map((style, index) => (
-        <span key={index} className="december-snow__flake" style={style} />
+        <span key={index} className="december-snow__flake" style={style}>
+          <svg viewBox="0 0 32 32" fill="none" focusable="false">
+            <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              {[0, 60, 120, 180, 240, 300].map((angle) => (
+                <path
+                  key={angle}
+                  d="M16 16V2 M12 6L16 10L20 6 M12.5 11L16 14.5L19.5 11"
+                  transform={`rotate(${angle} 16 16)`}
+                />
+              ))}
+            </g>
+          </svg>
+        </span>
       ))}
     </div>
   );

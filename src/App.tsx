@@ -8,7 +8,6 @@ import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
 import ScrollToTop from './components/ScrollToTop';
-import DecemberSnow from './components/DecemberSnow';
 const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'));
 const AdminLayout = lazy(() => import('./components/AdminLayout'));
 import { PageTransition } from './components/PageTransition';
@@ -42,7 +41,6 @@ const NewsForm = lazy(() => import('./pages/admin/NewsForm'));
 const queryClient = new QueryClient();
 const PublicPage = ({ children }: { children: ReactNode }) => (
   <div className="min-h-screen">
-    <DecemberSnow />
     <Navigation />
     <PageTransition>
       <main className="public-content">{children}</main>
